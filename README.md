@@ -1,17 +1,17 @@
 # AnnounceFlow
 
-AnnounceFlow is the in-store audio system I built so retail stores can run music and announcements locally; its 6 October 2026 deployment record listed four locations. Staff choose playlists and schedule announcements in a browser. Each store’s Raspberry Pi keeps the timetable, observes trading hours and pauses music for prayer, even with the Windows PC offline. When staff want live audio, the PC can send whatever is playing straight to the store speakers.
+I built AnnounceFlow to run music and announcements in retail stores. Its 6 October 2026 deployment record listed four locations. Staff pick playlists and schedule announcements in a browser. Each Pi runs the schedule, observes trading hours and pauses music for prayer, even with the PC offline. For live audio, the Windows agent streams the PC’s sound to the store’s Raspberry Pi, which plays it through the same speakers.
 
-I was the sole engineer from requirements through deployment and field support. The first documented business use was in January 2026.
+I was the sole engineer from requirements through deployment and field support. I used telemetry from the Windows sender and the Pi receiver to trace interruptions, and shipped updates that preserved each store’s music and schedules. Business use was first documented in January 2026.
 
 ## What the stores logged
 
 | Use | Field result |
 | --- | --- |
-| Music | **2,719 playlist track starts** across two stores. The 6 October 2026 review found 2,169 on 64 dates at one store. A second store logged 550 from 25 July through the morning of 28 November 2026. The two cutoffs differ. |
-| Scheduling | **71 scheduled announcement dispatches on 71 distinct dates** at the second store by 6 October 2026. Its schedule that day held one active rule for 09:00 daily. |
-| Prayer-time silence | **227 logged playlist pauses for prayer times** across those stores, logged from 6 July to 3 October at the first and 25 July to 6 October 2026 at the second. |
-| Live audio | **656.5 hours across 682 sessions** on a returned pilot. I reconstructed its duration and session count from application logs covering 13 March to 24 August 2026. |
+| Music | **2,719 playlist track starts** across two stores. One store logged 2,169 on 64 dates through 6 October 2026. The second logged 550 from 25 July through the morning of 28 November 2026. |
+| Scheduling | **71 scheduled announcement starts on 71 distinct dates** at the second store by 6 October 2026. Its 6 October snapshot held one daily 09:00 rule. |
+| Prayer-time silence | **227 playlist pauses for prayer times** from 6 July to 3 October and 25 July to 6 October 2026 at the two stores, respectively. |
+| Live audio | **656.5 hours across 682 sessions** reconstructed from a returned pilot’s application logs, 13 March to 24 August 2026. |
 
 A later field analysis found audio activity at the second store on **126 distinct dates** from 25 July through the morning of 28 November 2026. Each date had a playlist start, a scheduled announcement dispatch or a live stream start.
 
