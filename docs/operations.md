@@ -14,7 +14,7 @@ For a Pi update, I check that the store’s library and schedules survive the re
 
 I deploy over SSH with rsync. On restart, the service upgrades the preserved database in place. The migration tests load fixtures produced by v1.0.0 and v2.2.0, initialize each twice, compare the resulting schema to a fresh installation and check stored media, schedules, playlist and volume. The deployment probe checks the HTTP health response. The player backend, scheduler state and sound at the intended output have separate checks. [Profile selection][profiles] · [Exclusion test][exclude-test] · [Migrations][migrations] · [Upgrade fixtures][fixtures] · [Health probe][probe]
 
-CI exercises Python 3.11 with the desktop dependencies and Python 3.13 with the Pi dependency set. The Windows release workflow builds the tagged executable and runs its packaged self-test before attaching it to a release. I stage that executable for download from the store’s Settings panel. The self-test catches missing packaged dependencies. Audio capture is a separate hardware check. [CI profiles][ci] · [Packaged self-test][windows] · [Missing-dependency test][self-test]
+Ubuntu CI exercises the desktop and Pi Python dependency sets on Python 3.11 and 3.13. The Windows release workflow builds the tagged executable and runs its packaged self-test before attaching it to a release. I stage that executable for download from the store’s Settings panel. The self-test catches missing packaged dependencies. Audio capture is a separate hardware check. [CI profiles][ci] · [Packaged self-test][windows] · [Missing-dependency test][self-test]
 
 ## Field observability and diagnostics
 

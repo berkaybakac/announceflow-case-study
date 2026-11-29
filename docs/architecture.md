@@ -16,7 +16,7 @@ An announcement can also interrupt live audio. The scheduler waits for that anno
 
 The desktop agent uses WASAPI loopback to capture audio already playing on the PC. It converts the samples to mono, 16-bit PCM at 44.1 kHz and sends them over the LAN. FFmpeg on the Pi receives the UDP stream and writes it to ALSA. Staff can therefore play a live source without importing it into the store’s music library. [Capture loop][capture] · [Receiver output][output] · [Wire-format test][format-test]
 
-HTTP carries playback commands and heartbeats separately. When the agent rediscovers a Pi, it checks the remembered installation identity. This gives staff a way back to the same installation after an address change, at the cost of declining an otherwise reachable Pi with a different identity. [Agent discovery][discovery] · [Identity mismatch test][identity-test]
+HTTP carries playback commands and heartbeats separately. When the agent rediscovers a Pi, it compares the remembered installation ID when one is available. This gives staff a way back to the same installation after an address change, at the cost of declining an otherwise reachable Pi with a different identity. [Agent discovery][discovery] · [Identity mismatch test][identity-test]
 
 [Case study](../README.md) · [Design decisions](decisions.md)
 

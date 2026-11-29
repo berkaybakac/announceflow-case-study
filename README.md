@@ -1,6 +1,6 @@
 # AnnounceFlow
 
-By 6 October 2026, retail staff at four locations used AnnounceFlow, the in-store audio system I built to run music and announcements locally. Staff choose playlists and schedule announcements in a browser. Each store’s Raspberry Pi keeps the timetable, observes trading hours and pauses music for prayer, even with the Windows PC offline. When staff want live audio, the PC can send whatever is playing straight to the store speakers.
+AnnounceFlow is the in-store audio system I built so retail stores can run music and announcements locally; its 6 October 2026 deployment record listed four locations. Staff choose playlists and schedule announcements in a browser. Each store’s Raspberry Pi keeps the timetable, observes trading hours and pauses music for prayer, even with the Windows PC offline. When staff want live audio, the PC can send whatever is playing straight to the store speakers.
 
 I was the sole engineer from requirements through deployment and field support. The first documented business use was in January 2026.
 
@@ -8,12 +8,12 @@ I was the sole engineer from requirements through deployment and field support. 
 
 | Use | Field result |
 | --- | --- |
-| Music | **2,719 playlist starts** across two stores. The 6 October 2026 review found 2,169 starts on 64 dates at one store. A second store logged 550 from 25 July through the morning of 28 November 2026. |
-| Scheduling | **71 scheduled announcement starts on 71 distinct dates** at the second store by 6 October 2026. Its schedule that day held one active rule for 09:00 daily. |
-| Prayer-time silence | **227 automatic music pauses** across those stores, logged from 6 July to 3 October at the first and 25 July to 6 October 2026 at the second. |
-| Live audio | **656.5 hours across 682 sessions** on a returned pilot. I reconstructed its original session count from application logs covering 13 March to 24 August 2026. |
+| Music | **2,719 playlist track starts** across two stores. The 6 October 2026 review found 2,169 on 64 dates at one store. A second store logged 550 from 25 July through the morning of 28 November 2026. The two cutoffs differ. |
+| Scheduling | **71 scheduled announcement dispatches on 71 distinct dates** at the second store by 6 October 2026. Its schedule that day held one active rule for 09:00 daily. |
+| Prayer-time silence | **227 logged playlist pauses for prayer times** across those stores, logged from 6 July to 3 October at the first and 25 July to 6 October 2026 at the second. |
+| Live audio | **656.5 hours across 682 sessions** on a returned pilot. I reconstructed its duration and session count from application logs covering 13 March to 24 August 2026. |
 
-The second store logged audio activity on **126 distinct dates** from 25 July through the morning of 28 November 2026. Each date had a playlist start, a scheduled announcement dispatch or a live stream start.
+A later field analysis found audio activity at the second store on **126 distinct dates** from 25 July through the morning of 28 November 2026. Each date had a playlist start, a scheduled announcement dispatch or a live stream start.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/operator-panel-dark.png">
@@ -28,7 +28,7 @@ The second store logged audio activity on **126 distinct dates** from 25 July th
 | --- | --- |
 | Browser panel | Staff upload music and announcements, choose an ordered or shuffled playlist, set volume and check the day or week for overlapping schedules. |
 | Pi service | Flask serves the panel. SQLite holds the catalog, schedules and playback choices. The local scheduler decides what can take the speaker and when music can resume. |
-| Windows agent | Staff can control playback or start a live stream. The agent captures the PC’s system sound and checks the identity of the installation when reconnecting. |
+| Windows agent | Staff can control playback or start a live stream. The agent captures the PC’s system sound and compares the remembered installation ID when rediscovering a Pi. |
 | Audio output | The Pi plays its local files or feeds the arriving live audio through FFmpeg to the same speaker output. Live audio needs no recording on the Pi. |
 
 ```mermaid
