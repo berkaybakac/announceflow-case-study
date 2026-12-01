@@ -1,19 +1,29 @@
 # AnnounceFlow
 
-I built AnnounceFlow to run music and announcements in retail stores. Its 6 October 2026 deployment record listed four locations. Staff pick playlists and schedule announcements in a browser. Each Pi runs the schedule, observes trading hours and pauses music for prayer, even with the PC offline. For live audio, the Windows agent streams the PC’s sound to the store’s Raspberry Pi, which plays it through the same speakers.
+I built in-store audio for retail staff to run playlists, scheduled announcements and live Windows audio. The 6 October 2026 deployment record lists four locations.
 
-I was the sole engineer from requirements through deployment and field support. I used telemetry from the Windows sender and the Pi receiver to trace interruptions, and shipped updates that preserved each store’s music and schedules. Business use was first documented in January 2026.
+Staff manage playback in a browser. Each Raspberry Pi plays saved audio with the PC offline, following configured trading hours and prayer pauses. The Windows agent streams PC audio to the same speakers.
+
+Customer use is documented from January 2026. As sole engineer, I owned requirements, deployment and field support. Sender and receiver telemetry helped me diagnose interruptions. Field updates preserved music and schedules.
+
+**Stack** · Python, Flask, SQLite, Linux (Raspberry Pi), Windows, UDP.
+
+One store logged audio activity on **126 dates** from 25 July through the morning of 28 November 2026.
+
+[Production results](#what-the-stores-logged) · [Architecture](#how-a-store-runs) · [Design decisions](docs/decisions.md) · [Source and setup](https://github.com/berkaybakac/announceflow)
 
 ## What the stores logged
 
-| Use | Field result |
+| Store use in 2026 | What the logs show |
 | --- | --- |
-| Music | **2,719 playlist track starts** across two stores. One store logged 2,169 on 64 dates through 6 October 2026. The second logged 550 from 25 July through the morning of 28 November 2026. |
-| Scheduling | **71 scheduled announcement starts on 71 distinct dates** at the second store by 6 October 2026. Its 6 October snapshot held one daily 09:00 rule. |
-| Prayer-time silence | **227 playlist pauses for prayer times** from 6 July to 3 October and 25 July to 6 October 2026 at the two stores, respectively. |
-| Live audio | **656.5 hours across 682 sessions** reconstructed from a returned pilot’s application logs, 13 March to 24 August 2026. |
+| Playlists | **2,719 playlist track starts**. One store logged 2,169 on 64 dates (6 July–3 October), the other 550 (25 July–28 November morning). |
+| Announcements | At one store, **124 catalogued scheduled dispatches** matched player-start logs by filename within ten seconds (28 July–28 November morning). By 6 October, that store had logged **71 scheduled dispatches on 71 dates**. Its snapshot showed one daily 09:00 rule. |
+| Prayer pauses | **227 playlist-state saves for prayer pauses** across two stores, 6 July–3 October and 25 July–6 October, respectively. |
+| Live audio | **656.5 streaming hours across 682 sessions** reconstructed from a separate returned pilot’s application log, 13 March–24 August. |
 
-A later field analysis found audio activity at the second store on **126 distinct dates** from 25 July through the morning of 28 November 2026. Each date had a playlist start, a scheduled announcement dispatch or a live stream start.
+Activity means a playlist start, catalogued announcement dispatch or grouped stream start.
+
+[How I checked the dispatches](docs/operations.md#field-observability-and-diagnostics)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/operator-panel-dark.png">
@@ -26,10 +36,10 @@ A later field analysis found audio activity at the second store on **126 distinc
 
 | Part | What it does |
 | --- | --- |
-| Browser panel | Staff upload music and announcements, choose an ordered or shuffled playlist, set volume and check the day or week for overlapping schedules. |
-| Pi service | Flask serves the panel. SQLite holds the catalog, schedules and playback choices. The local scheduler decides what can take the speaker and when music can resume. |
-| Windows agent | Staff can control playback or start a live stream. The agent captures the PC’s system sound and compares the remembered installation ID when rediscovering a Pi. |
-| Audio output | The Pi plays its local files or feeds the arriving live audio through FFmpeg to the same speaker output. Live audio needs no recording on the Pi. |
+| Browser panel | Staff upload and preview media, select or shuffle playlists, set volume and see overlaps on day and week timelines. |
+| Pi service | Flask serves the panel. SQLite holds media metadata, schedules and playback settings. The scheduler arbitrates the store speaker. |
+| Windows agent | Staff control playback and stream system audio. The agent checks the saved installation ID when rediscovering a Pi. |
+| Audio output | The Pi plays local files or feeds live audio through FFmpeg to the same speakers, without recording it. |
 
 ```mermaid
 %%{init: {"flowchart": {"diagramPadding": 32}}}%%
@@ -43,36 +53,36 @@ flowchart TB
     R --> S
 ```
 
-*HTTP carries commands and sender status. Only the Windows agent sends live audio over UDP.*
+*HTTP carries controls and sender status. UDP carries live audio.*
 
 ## Five engineering decisions
 
-1. **Remember why music stopped.** Saving an inactive playlist every time the audio process exits would turn a service restart into a staff decision. I save the track index and operator intent. An eligible track starts again from its beginning, while a deliberate stop survives reboot. [Restore logic][restore] · [Operator-stop test][stop-test]
-2. **Give announcements a turn at the speaker.** Rejecting every overlap would make staff move a valid noon announcement. I let simultaneous announcements queue, with a deadline for each. Before playback resumes, the Pi checks trading hours and locally cached prayer times. A test holds a queued announcement through a prayer pause. [Queue][queue] · [Silence policy][silence] · [Prayer-pause test][hold-test]
-3. **Keep live audio packets small and recovery bounded.** Larger packets save sends but risk fragmentation. The default carries 1,470 bytes of audio, small enough for a 1,500-byte MTU with ordinary IPv4 and UDP headers. Optional recovery limits restarts and rechecks for a staff stop before acting. [Packet sizing][packet] · [Size test][size-test] · [Recovery check][recover] · [Stop-race test][race-test]
-4. **Count the stream staff started.** Counting every receiver restart would inflate usage after an interruption. In one October 2026 dump, joining segments by stream ID turned 96 segments into 82 streams with the same total duration. [Grouping logic][group] · [Interrupted-stream test][group-test]
-5. **Upgrade a working store in place.** Replacing the whole installation would make staff rebuild their library and schedules. Field updates preserve store files, and startup upgrades older SQLite schemas. Tests check the deployment exclusions and run initialization twice against two shipped schemas. [Deploy profile][profile] · [Exclusion test][exclude-test] · [Migrations][migrate] · [Upgrade fixtures][upgrade-test]
+1. **Keep playback intent through restart.** I save the playlist index and operator intent separately from the audio process. When policy allows, the Pi tries the saved index among the available tracks, or the first track if the index is out of range. A deliberate Stop survives. [Restore logic][restore] · [Operator-stop test][stop-test]
+2. **Share the speaker.** I queue simultaneous announcements with deadlines and check trading hours and cached prayer times before playback resumes. An announcement can interrupt a live stream. [Queue][queue] · [Silence policy][silence] · [Prayer-pause test][hold-test]
+3. **Bound live audio recovery.** The default 1,470-byte audio payload fits a 1,500-byte link MTU with ordinary IPv4 and UDP headers. Recovery observes by default. Opt-in restarts are capped and recheck operator Stop. [Packet sizing][packet] · [Size test][size-test] · [Recovery check][recover] · [Stop-race test][race-test]
+4. **Make field reports follow the stream.** I put sender and receiver telemetry on an incident timeline and group receiver restarts by stream ID for usage reports. [Grouping logic][group] · [Interrupted-stream test][group-test]
+5. **Upgrade a working store in place.** I ship remote updates that preserve music and schedules in their standard locations and test startup migrations against two shipped schemas. Windows CI requires the packaged self-test to exit zero and report a pass. [Deploy profile][profile] · [Exclusion test][exclude-test] · [Migrations][migrate] · [Upgrade fixtures][upgrade-test]
 
 ## How I work
 
 I own the design and release decisions, use coding agents under repository rules, and review their changes against tests that exercise the failures I see in the field.
 
-[Architecture](docs/architecture.md) · [Design decisions](docs/decisions.md) · [Field diagnostics and release engineering](docs/operations.md) · [Source repository](https://github.com/berkaybakac/announceflow)
+[Architecture](docs/architecture.md) · [Decisions](docs/decisions.md) · [Diagnostics and releases](docs/operations.md) · [Source](https://github.com/berkaybakac/announceflow)
 
-[Kadans](https://github.com/berkaybakac/kadans-case-study) is AnnounceFlow’s successor.
+[Kadans](https://github.com/berkaybakac/kadans-case-study) succeeded AnnounceFlow. [Tellal](https://github.com/berkaybakac/tellal-case-study) voices Kadans announcements.
 
 [restore]: https://github.com/berkaybakac/announceflow/blob/main/main.py#L136
 [stop-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_startup_playlist_restore.py#L229
 [queue]: https://github.com/berkaybakac/announceflow/blob/main/scheduler.py#L788
 [silence]: https://github.com/berkaybakac/announceflow/blob/main/services/silence_policy.py#L67
-[hold-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_announcement_queue_backlog.py#L119
-[packet]: https://github.com/berkaybakac/announceflow/blob/main/agent/stream_client.py#L145
+[hold-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_announcement_queue_backlog.py#L117
+[packet]: https://github.com/berkaybakac/announceflow/blob/main/agent/stream_client.py#L144
 [size-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_stream_client_config.py#L67
 [recover]: https://github.com/berkaybakac/announceflow/blob/main/services/stream_service.py#L617
 [race-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_xrun_auto_restart.py#L546
-[group]: https://github.com/berkaybakac/announceflow/blob/main/scripts/usage_report.py#L173
+[group]: https://github.com/berkaybakac/announceflow/blob/main/scripts/usage_report.py#L190
 [group-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_usage_report.py#L97
-[profile]: https://github.com/berkaybakac/announceflow/blob/main/deploy.sh#L59
+[profile]: https://github.com/berkaybakac/announceflow/blob/main/deploy.sh#L63
 [exclude-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_deploy_profiles.py#L15
-[migrate]: https://github.com/berkaybakac/announceflow/blob/main/database/__init__.py#L255
+[migrate]: https://github.com/berkaybakac/announceflow/blob/main/database/__init__.py#L257
 [upgrade-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_db_upgrade_from_old_versions.py#L33
