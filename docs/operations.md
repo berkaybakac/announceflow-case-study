@@ -24,16 +24,16 @@ From 28 July through the morning of 28 November 2026 at one store, 124 catalogue
 
 [Case study](../README.md) · [Design decisions](decisions.md)
 
-[stamp]: https://github.com/berkaybakac/announceflow/blob/main/deploy.sh#L110
-[windows]: https://github.com/berkaybakac/announceflow/blob/main/.github/workflows/release-windows-agent.yml#L53
-[profiles]: https://github.com/berkaybakac/announceflow/blob/main/deploy.sh#L63
-[exclude-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_deploy_profiles.py#L15
-[migrations]: https://github.com/berkaybakac/announceflow/blob/main/database/__init__.py#L257
-[fixtures]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_db_upgrade_from_old_versions.py#L33
-[probe]: https://github.com/berkaybakac/announceflow/blob/main/deploy.sh#L319
-[ci]: https://github.com/berkaybakac/announceflow/blob/main/.github/workflows/test.yml#L14
-[self-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_agent_self_test.py#L54
-[timeline]: https://github.com/berkaybakac/announceflow/blob/main/scripts/incident_report.py#L137
-[timeline-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_incident_report.py#L134
-[coverage]: https://github.com/berkaybakac/announceflow/blob/main/diagnose.py#L242
-[old-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_diagnose_unsupported_metrics.py#L126
+[stamp]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/deploy.sh#L110
+[windows]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/.github/workflows/release-windows-agent.yml#L53
+[profiles]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/deploy.sh#L63
+[exclude-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_deploy_profiles.py#L15
+[migrations]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/database/__init__.py#L257
+[fixtures]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_db_upgrade_from_old_versions.py#L33
+[probe]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/deploy.sh#L319
+[ci]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/.github/workflows/test.yml#L14
+[self-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_agent_self_test.py#L54
+[timeline]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/scripts/incident_report.py#L137
+[timeline-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_incident_report.py#L134
+[coverage]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/diagnose.py#L242
+[old-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_diagnose_unsupported_metrics.py#L126

@@ -14,23 +14,23 @@ Larger UDP datagrams need fewer sends but can fragment on the store LAN. I set t
 
 ## Use the operator’s session as the unit of measurement
 
-I group receiver segments by stream ID to count an interrupted stream once. Durations and buffer faults add together. A segment without an ID stays separate. One October 2026 dump grouped 96 receiver segments into 82 streams with unchanged total duration. The returned pilot’s estimate uses its original session definition. [Usage report][group] · [Grouping test][group-test]
+I group receiver segments by stream ID to count an interrupted stream once. Durations and buffer faults add together. A segment without an ID stays separate. The 6 October 2026 field dump grouped 96 receiver segments into 82 streams with unchanged total duration. The returned pilot’s estimate uses its original session definition. [Usage report][group] · [Grouping test][group-test]
 
 [Case study](../README.md) · [Release engineering and field diagnostics](operations.md)
 
-[shutdown]: https://github.com/berkaybakac/announceflow/blob/main/main.py#L228
-[stop]: https://github.com/berkaybakac/announceflow/blob/main/player.py#L772
-[child-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_startup_playlist_restore.py#L185
-[stop-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_startup_playlist_restore.py#L229
-[dispatch]: https://github.com/berkaybakac/announceflow/blob/main/scheduler.py#L1038
-[policy]: https://github.com/berkaybakac/announceflow/blob/main/services/silence_policy.py#L67
-[wait-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_announcement_queue_backlog.py#L117
-[expiry-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_announcement_queue_backlog.py#L170
-[cache-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_prayer_cache_horizon.py#L57
-[packet]: https://github.com/berkaybakac/announceflow/blob/main/agent/stream_client.py#L144
-[size-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_stream_client_config.py#L67
-[recovery]: https://github.com/berkaybakac/announceflow/blob/main/services/stream_service.py#L381
-[race-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_xrun_auto_restart.py#L546
-[budget-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_xrun_auto_restart.py#L788
-[group]: https://github.com/berkaybakac/announceflow/blob/main/scripts/usage_report.py#L190
-[group-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_usage_report.py#L97
+[shutdown]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/main.py#L228
+[stop]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/player.py#L772
+[child-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_startup_playlist_restore.py#L185
+[stop-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_startup_playlist_restore.py#L229
+[dispatch]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/scheduler.py#L1038
+[policy]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/services/silence_policy.py#L67
+[wait-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_announcement_queue_backlog.py#L117
+[expiry-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_announcement_queue_backlog.py#L170
+[cache-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_prayer_cache_horizon.py#L57
+[packet]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/agent/stream_client.py#L144
+[size-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_stream_client_config.py#L67
+[recovery]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/services/stream_service.py#L381
+[race-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_xrun_auto_restart.py#L546
+[budget-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_xrun_auto_restart.py#L788
+[group]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/scripts/usage_report.py#L190
+[group-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_usage_report.py#L97

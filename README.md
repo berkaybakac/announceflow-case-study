@@ -1,23 +1,19 @@
 # AnnounceFlow
 
-I built in-store audio for retail staff to run playlists, scheduled announcements and live Windows audio. The 6 October 2026 deployment record lists four locations.
+**A store's music should not stop because someone switched off the office PC. AnnounceFlow is the store audio I built and support as the sole engineer. Staff run playlists, scheduled announcements and live audio from a Windows PC through a browser, and each store's Raspberry Pi keeps playing its saved music and schedule when the PC is off, following trading hours and prayer pauses. It has been in customer use since January 2026, with deployments documented at four locations.**
 
-Staff manage playback in a browser. Each Raspberry Pi plays saved audio with the PC offline, following configured trading hours and prayer pauses. The Windows agent streams PC audio to the same speakers.
-
-Customer use is documented from January 2026. As sole engineer, I owned requirements, deployment and field support. Sender and receiver telemetry helped me diagnose interruptions. Field updates preserved music and schedules.
-
-**Stack** · Python, Flask, SQLite, Linux (Raspberry Pi), Windows, UDP.
-
-One store logged audio activity on **126 dates** from 25 July through the morning of 28 November 2026.
+Live audio over the store network was the hard part. When interruptions were reported, I added telemetry on both the sender and the receiver to see where audio was lost instead of guessing. Receiver recovery only observes by default. When enabled, it spaces out restarts and checks again whether staff have stopped playback. Field updates kept each store's music and schedules. At one store, every scheduled announcement in the logs, 124 of them, started playing within ten seconds of dispatch.
 
 [Production results](#what-the-stores-logged) · [Architecture](#how-a-store-runs) · [Design decisions](docs/decisions.md) · [Source and setup](https://github.com/berkaybakac/announceflow)
 
 ## What the stores logged
 
+The earliest documented customer use dates to January 2026. The 6 October 2026 deployment record lists four locations. One store logged audio activity on **126 dates** from 25 July through the morning of 28 November 2026.
+
 | Store use in 2026 | What the logs show |
 | --- | --- |
 | Playlists | **2,719 playlist track starts**. One store logged 2,169 on 64 dates (6 July–3 October), the other 550 (25 July–28 November morning). |
-| Announcements | At one store, **124 catalogued scheduled dispatches** matched player-start logs by filename within ten seconds (28 July–28 November morning). By 6 October, that store had logged **71 scheduled dispatches on 71 dates**. Its snapshot showed one daily 09:00 rule. |
+| Announcements | At one store, **124 catalogued scheduled dispatches** matched player-start logs by filename within ten seconds (28 July–28 November morning). The application log for 25 July through 6 October 2026 recorded **71 catalogued scheduled dispatches on 71 dates**. The 6 October snapshot showed one daily 09:00 rule. |
 | Prayer pauses | **227 playlist-state saves for prayer pauses** across two stores, 6 July–3 October and 25 July–6 October, respectively. |
 | Live audio | **656.5 streaming hours across 682 sessions** reconstructed from a separate returned pilot’s application log, 13 March–24 August. |
 
@@ -71,18 +67,18 @@ I own the design and release decisions, use coding agents under repository rules
 
 [Kadans](https://github.com/berkaybakac/kadans-case-study) succeeded AnnounceFlow. [Tellal](https://github.com/berkaybakac/tellal-case-study) voices Kadans announcements.
 
-[restore]: https://github.com/berkaybakac/announceflow/blob/main/main.py#L136
-[stop-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_startup_playlist_restore.py#L229
-[queue]: https://github.com/berkaybakac/announceflow/blob/main/scheduler.py#L788
-[silence]: https://github.com/berkaybakac/announceflow/blob/main/services/silence_policy.py#L67
-[hold-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_announcement_queue_backlog.py#L117
-[packet]: https://github.com/berkaybakac/announceflow/blob/main/agent/stream_client.py#L144
-[size-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_stream_client_config.py#L67
-[recover]: https://github.com/berkaybakac/announceflow/blob/main/services/stream_service.py#L617
-[race-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_xrun_auto_restart.py#L546
-[group]: https://github.com/berkaybakac/announceflow/blob/main/scripts/usage_report.py#L190
-[group-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_usage_report.py#L97
-[profile]: https://github.com/berkaybakac/announceflow/blob/main/deploy.sh#L63
-[exclude-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_deploy_profiles.py#L15
-[migrate]: https://github.com/berkaybakac/announceflow/blob/main/database/__init__.py#L257
-[upgrade-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_db_upgrade_from_old_versions.py#L33
+[restore]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/main.py#L136
+[stop-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_startup_playlist_restore.py#L229
+[queue]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/scheduler.py#L788
+[silence]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/services/silence_policy.py#L67
+[hold-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_announcement_queue_backlog.py#L117
+[packet]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/agent/stream_client.py#L144
+[size-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_stream_client_config.py#L67
+[recover]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/services/stream_service.py#L617
+[race-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_xrun_auto_restart.py#L546
+[group]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/scripts/usage_report.py#L190
+[group-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_usage_report.py#L97
+[profile]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/deploy.sh#L63
+[exclude-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_deploy_profiles.py#L15
+[migrate]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/database/__init__.py#L257
+[upgrade-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_db_upgrade_from_old_versions.py#L33

@@ -20,20 +20,20 @@ HTTP carries playback commands and heartbeats separately. When the agent redisco
 
 [Case study](../README.md) · [Design decisions](decisions.md)
 
-[boot]: https://github.com/berkaybakac/announceflow/blob/main/main.py#L124
-[upload]: https://github.com/berkaybakac/announceflow/blob/main/routes/media_routes.py#L242-L255
-[codec-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_media_upload.py#L296
-[conflict]: https://github.com/berkaybakac/announceflow/blob/main/routes/schedule_routes.py#L86
-[queue-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_schedule_conflicts.py#L406
-[slots]: https://github.com/berkaybakac/announceflow/blob/main/services/slot_map_service.py#L244
-[midnight]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_slot_map_service.py#L278
-[resume]: https://github.com/berkaybakac/announceflow/blob/main/scheduler.py#L1419
-[event-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_scheduler_resume_worker.py#L89
-[capture]: https://github.com/berkaybakac/announceflow/blob/main/agent/stream_client.py#L713
-[output]: https://github.com/berkaybakac/announceflow/blob/main/_stream_receiver.py#L1226
-[format-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_stream_client.py#L379-L387
-[discovery]: https://github.com/berkaybakac/announceflow/blob/main/agent/agent.py#L736
-[identity-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_agent_discovery_identity.py#L85
-[prayer]: https://github.com/berkaybakac/announceflow/blob/main/scheduler.py#L1233
-[next-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_prayer_pause_resume.py#L133
-[quiet-test]: https://github.com/berkaybakac/announceflow/blob/main/tests/test_prayer_pause_resume.py#L157
+[boot]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/main.py#L124
+[upload]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/routes/media_routes.py#L242-L255
+[codec-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_media_upload.py#L296
+[conflict]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/routes/schedule_routes.py#L86
+[queue-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_schedule_conflicts.py#L406
+[slots]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/services/slot_map_service.py#L244
+[midnight]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_slot_map_service.py#L278
+[resume]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/scheduler.py#L1419
+[event-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_scheduler_resume_worker.py#L89
+[capture]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/agent/stream_client.py#L713
+[output]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/_stream_receiver.py#L1226
+[format-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_stream_client.py#L379-L387
+[discovery]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/agent/agent.py#L791-L797
+[identity-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_agent_discovery_identity.py#L85
+[prayer]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/scheduler.py#L1233
+[next-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_prayer_pause_resume.py#L133
+[quiet-test]: https://github.com/berkaybakac/announceflow/blob/8128d7981ced56a96ad95a8e2048f84867d5428b/tests/test_prayer_pause_resume.py#L157
